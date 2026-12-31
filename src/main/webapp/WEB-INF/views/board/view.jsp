@@ -77,20 +77,16 @@ input[type="button"] {
 				<td>내용</td>
 				<td colspan="3">${ board.content }</td>
 			</tr>
-			<tr>
-				<td colspan="4">
-				   <a class="btn btn-primary btn-sm"
-					href="/Board/WriteForm?menu_id=${ menu_id }">새글 쓰기</a> 
-					<a
-					class="btn btn-warning btn-sm"
-					href="/Board/UpdateForm?idx=${ board.idx }&menu_id=${ menu_id }">수정</a>
-					<a class="btn btn-danger btn-sm"
-					href="/Board/Delete?idx=${ board.idx }&menu_id=${ menu_id }">삭제</a>
-					<a class="btn btn-secondary btn-sm"
-					href="/Board/List?menu_id=${ menu_id }">목록</a> 
-					<a
-					class="btn btn-dark btn-sm" href="/">Home</a></td>
-			</tr>
+			         <tr>
+            <td colspan="4">
+               <a class="btn btn-primary btn-sm" href="/Board/WriteForm?menu_id=${ menu_id }">새글 쓰기</a>
+               <a class="btn btn-warning btn-sm" href="/Board/UpdateForm?idx=${ board.idx }&menu_id=${ menu_id }">수정</a>
+               <a class="btn btn-danger btn-sm" href="/Board/Delete/${ menu_id }/${ board.idx }" onclick="return confirm('정말 삭제하시겠습니까?');">삭제</a>
+               <a class="btn btn-secondary btn-sm" href="/Board/List?menu_id=${ menu_id }">목록</a>
+               <a class="btn btn-dark btn-sm" href="/">Home</a>
+            </td>
+         </tr>
+
 
 
 		</table>
