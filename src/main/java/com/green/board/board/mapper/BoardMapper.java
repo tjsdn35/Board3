@@ -13,4 +13,6 @@ public interface BoardMapper {
 
 	void insertBoard(BoardDto boardDto);
 
+	BoardDto getBoard(BoardDto boardDto);
+
 }

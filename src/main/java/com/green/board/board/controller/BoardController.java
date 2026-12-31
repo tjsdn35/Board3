@@ -73,6 +73,26 @@ public class BoardController {
 		return mv;
 	}
 	
+	// /Board/View?idx=1&menu_id=MENU01
+		@GetMapping("/View")
+		public ModelAndView view(BoardDto boardDto) {
+			
+			// 메뉴목록 조회
+			List<MenuDto> menuList = menuMapper.getMenuList();
+			
+			// 게시글 조회
+			BoardDto board = boardMapper.getBoard(boardDto);
+			
+			String menu_id = boardDto.getMenu_id();
+			
+			ModelAndView mv = new ModelAndView();
+			mv.addObject("menuList", menuList);
+			mv.addObject("menu_id", menu_id);
+			mv.addObject("board", board);
+			mv.setViewName("board/view");
+			
+			return mv;
+		}
 	
 	
 	
