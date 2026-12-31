@@ -31,8 +31,8 @@
    <a href="/dupIdCheck2/sky777">sky777 아이디 중복체크2</a><br>
    <br>
    
-   <a href="/Board/List">게시글 목록</a><br>
-   <a href="/Board/WriteForm">게시글 추가</a><br>
+   <a href="/Board/List?menu_id=MENU01">게시글 목록</a><br>
+   <a href="/Board/WriteForm?menu_id=MENU01">게시글 추가</a><br>
    <br>
   </main>
    

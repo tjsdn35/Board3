@@ -40,6 +40,31 @@
     <!-- 게시물 목록 -->
     <h2>${ menu_id } 게시판</h2>
     
+    <table id="table">
+      <tr>
+         <th>번호</th>
+         <th>제목</th>
+         <th>작성자</th>
+         <th>날짜</th>
+         <th>조회수</th>
+      </tr>
+      <tr>
+          <td colspan="5">
+            <a href="/Board/WriteForm?menu_id=${ menu_id }">새 게시물 추가</a>
+          </td>
+      </tr>
+      
+      <c:forEach var="board" items="${ boardList }">
+      <tr>
+          <td>${ board.idx }</td>
+          <td>${ board.title }</td>
+          <td>${ board.writer }</td>
+          <td>${ board.regdate }</td>
+          <td>${ board.hit }</td>
+      </tr>
+      </c:forEach>
+      
+    </table>
     
   </main>
 </body>

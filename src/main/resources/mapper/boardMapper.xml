@@ -79,6 +79,8 @@
 	    HIT
 	 FROM
 	    BOARD
+	 WHERE
+	    MENU_ID = #{ menu_id }
 	 ORDER BY 
 	    IDX  DESC
 

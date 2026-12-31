@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
+import com.green.board.board.dto.BoardDto;
+import com.green.board.board.mapper.BoardMapper;
 import com.green.board.menus.dto.MenuDto;
 import com.green.board.menus.mapper.MenuMapper;
 
@@ -17,35 +19,64 @@ public class BoardController {
 	
 	@Autowired
 	private MenuMapper menuMapper;
+	
+	@Autowired
+	private BoardMapper boardMapper;
 
 	// /Board/List
 	@GetMapping("/List")
 	public  ModelAndView  list(String menu_id) {
 		
+		// 메뉴목록 조회
 		List<MenuDto> menuList = menuMapper.getMenuList();
+		
+		// 게시물목록 조회
+		List<BoardDto> boardList = boardMapper.getBoardList(menu_id);
 		
 		ModelAndView  mv  =  new ModelAndView();
 		
 		mv.addObject("menuList", menuList);
 		mv.addObject("menu_id", menu_id);
+		mv.addObject("boardList", boardList);
 		mv.setViewName("board/list");
 		
 		return        mv;
 	}
 	
-	// /Board/WriteForm
+	// /Board/WriteForm?menu_id=MENU01
 	@GetMapping("/WriteForm")
-	public  ModelAndView  writeForm() {
-		
+	public ModelAndView writeForm(String menu_id) {
+			
 		List<MenuDto> menuList = menuMapper.getMenuList();
-		
-		ModelAndView  mv  =  new ModelAndView();
-		
+			
+		ModelAndView mv = new ModelAndView();
 		mv.addObject("menuList", menuList);
+		mv.addObject("menu_id", menu_id);
 		mv.setViewName("board/write");
-		
-		return        mv;
+			
+		return mv;
 	}
+	
+	// /Board/Write
+	@RequestMapping("/Write")
+	public ModelAndView write(BoardDto boardDto) {
+		
+		// 넘어온 값 확인 + DB에 게시글 저장
+		System.out.println("boardDto : " + boardDto);
+		
+		boardMapper.insertBoard(boardDto);
+		
+		String	menu_id = boardDto.getMenu_id();
+		ModelAndView mv = new ModelAndView();
+	//	mv.setViewName("redirect:/Board/List?menu_id=" + boardDto.getMenu_id());
+		mv.setViewName("redirect:/Board/List?menu_id=" + menu_id);
+		return mv;
+	}
+	
+	
+	
+	
+	
 }
 
 
